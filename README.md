@@ -1,28 +1,40 @@
-# GFork
+<p align="center">
+  <a href="https://doi.org/10.1016/j.eswa.2026.131587"><img src="docs/gfork-header.svg" width="100%" alt="GFork · Expert Systems with Applications (ESWA), 2026"></a>
+</p>
 
-[**GFork: A gated fusion network on multi-granularity heterogeneous pruning graphs<br>for effective text classification**](https://doi.org/10.1016/j.eswa.2026.131587)<br>
-Zeli Wang, Yifan Guan, Longlong Lin, Guoyin Wang<br>
-*Expert Systems with Applications* (ESWA), 2026
+<p align="center">
+  <strong>A Gated Fusion Network on Multi-Granularity Heterogeneous Pruning Graphs<br>for Effective Text Classification</strong>
+</p>
 
-![Figure 1. GFork builds a graph for each document, prunes edges with aPPR and fuses BERT and GNN representations.](docs/gfork-framework.jpg)
+<p align="center">
+  Zeli&nbsp;Wang,&nbsp;Yifan&nbsp;Guan, Longlong&nbsp;Lin,&nbsp;Guoyin&nbsp;Wang
+</p>
 
-We build one graph per document, with phrases as nodes. Two phrases can be several sentences apart and still refer to the same entity. The red edge between c₃ and c₆ in Fig. 1(b) shows this kind of link.
+<p align="center">
+  <a href="https://doi.org/10.1016/j.eswa.2026.131587">Paper</a> &nbsp;&nbsp; / &nbsp;&nbsp;
+  <a href="docs/setup.md">Setup</a> &nbsp;&nbsp; / &nbsp;&nbsp;
+  <a href="#citation">BibTeX</a>
+</p>
 
-We use [aPPR](ppr.py) to prune the graph. A [gradient gate](models.py) then controls how much each phrase takes from its neighbors and how much it retains from BERT.
+[![Figure 1. Graph construction, aPPR pruning and gradient-gated fusion in GFork.](docs/gfork-framework.jpg)](docs/gfork-framework.jpg)
 
-GFork had the highest accuracy on four of the five datasets we tested. On Ohsumed, it outperformed the strongest baseline by about 11 percentage points.
+We represent each document as a graph of phrases. In Fig. 1(b), the red edge connects c₃ and c₆ because both phrases refer to the same entity. This lets the model pass information between them even when they occur several sentences apart.
+
+We prune the graph with attribute-enhanced personalized PageRank ([aPPR](ppr.py)). At each node, a [gradient gate](models.py) determines how much of the BERT embedding to retain and how much information to take from neighboring nodes.
+
+GFork achieved the highest accuracy on four of the five benchmarks in our study. The largest gain was on Ohsumed, about 11 percentage points over the strongest baseline.
 
 ## Experiments
 
-We include [20 Newsgroups](datasets/data) in this repository. For `R8`, `R52`, `ohsumed` and `mr`, follow the same file layout. Line *i* in the corpus corresponds to line *i* in the metadata file, where the third column gives the label.
+The repository includes [20 Newsgroups](datasets/data). For `R8`, `R52`, `ohsumed` and `mr`, use the same file layout. Each line in the corpus corresponds to one row in the metadata file, with the label in the third column.
 
-The [setup notes](docs/setup.md) explain which model files you need and how to export the graphs. The current version of `build_graph.py` skips this step.
+Before running the example on GPU 0, follow the [setup notes](docs/setup.md) to prepare the models and enable graph export in [`build_graph.py`](build_graph.py).
 
 ```bash
 bash run_exp.sh 20ng 0 Chunk
 ```
 
-Here `0` selects the GPU. Use `Chunk` for phrase nodes or `original` for word nodes. Dataset-specific hyperparameters are in [`config.py`](config.py).
+Use `Chunk` for phrase nodes or `original` for word nodes. The dataset settings are in [`config.py`](config.py).
 
 [`train.py`](train.py) uses stratified 10-fold cross-validation. For each fold, we report test accuracy at the epoch with the best validation accuracy.
 

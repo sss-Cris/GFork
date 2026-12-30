@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="306" viewBox="0 0 1280 306" role="img" aria-labelledby="title desc">
+  <title id="title">GFork · ESWA 2026</title>
+  <desc id="desc">Expert Systems with Applications. Six phrase nodes connected as in Figure 1b of the paper.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".25">
+      <stop stop-color="#081b2a"/><stop offset=".6" stop-color="#0e3241"/><stop offset="1" stop-color="#0d464c"/>
+    </linearGradient>
+    <linearGradient id="silk" x2="1" y2="0">
+      <stop stop-color="#8ee4d9" stop-opacity="0"/><stop offset=".35" stop-color="#8ee4d9"/><stop offset=".68" stop-color="#8ee4d9" stop-opacity=".18"/><stop offset="1" stop-color="#8ee4d9"/>
+    </linearGradient>
+    <linearGradient id="thread" x2="1" y2="0">
+      <stop stop-color="#f4cf85" stop-opacity="0"/><stop offset=".4" stop-color="#f4cf85"/><stop offset=".8" stop-color="#f4cf85" stop-opacity=".28"/><stop offset="1" stop-color="#f4cf85"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#faf9ef" opacity=".14"/></pattern>
+  </defs>
+  <rect width="1280" height="306" rx="14" fill="url(#paper)"/>
+  <rect x="556" y="1" width="704" height="304" fill="url(#dots)"/>
+  <path d="M324 335 C601 337 659 31 885 71 1111 111 1205 256 1300 216 M324 333 C600 342 661 32 885 75 1110 118 1203 254 1300 210 M324 331 C600 346 662 33 885 79 1108 125 1202 252 1300 205 M324 329 C599 351 664 34 885 83 1107 131 1200 249 1300 199 M324 327 C599 356 666 35 885 87 1105 138 1199 247 1300 193 M324 324 C598 360 667 36 885 90 1104 145 1197 245 1300 188 M324 322 C597 365 669 37 886 94 1102 152 1196 243 1300 182 M324 320 C597 369 671 38 886 98 1101 159 1194 241 1300 176 M324 318 C596 374 672 39 886 102 1099 166 1192 239 1300 170 M324 316 C596 379 674 39 886 106 1098 172 1191 236 1300 165 M324 314 C595 383 676 40 886 110 1096 179 1189 234 1300 159 M324 312 C594 388 677 41 886 114 1095 186 1188 232 1300 153 M324 310 C594 393 679 42 886 118 1093 193 1186 230 1300 148 M324 307 C593 397 681 43 886 121 1092 200 1185 228 1300 142 M324 305 C593 402 682 44 886 125 1090 206 1183 225 1300 136 M324 303 C592 407 684 45 886 129 1089 213 1181 223 1300 131 M324 301 C591 411 686 46 886 133 1087 220 1180 221 1300 125 M324 299 C591 416 687 47 887 137 1086 227 1178 219 1300 119 M324 297 C590 420 689 48 887 141 1084 234 1177 217 1300 113 M324 295 C589 425 691 49 887 145 1083 241 1175 215 1300 108 M324 293 C589 430 692 50 887 149 1081 247 1173 212 1300 102 M324 290 C588 434 694 51 887 152 1080 254 1172 210 1300 96 M324 288 C588 439 696 52 887 156 1078 261 1170 208 1300 91 M324 286 C587 444 697 53 887 160 1077 268 1169 206 1300 85 M324 284 C586 448 699 54 887 164 1075 275 1167 204 1300 79 M324 282 C586 453 701 54 887 168 1074 281 1166 201 1300 74 M324 280 C585 458 702 55 887 172 1072 288 1164 199 1300 68 M324 278 C585 462 704 56 887 176 1071 295 1162 197 1300 62 M324 276 C584 467 706 57 888 180 1069 302 1161 195 1300 56 M324 273 C583 471 707 58 888 183 1068 309 1159 193 1300 51 M324 271 C583 476 709 59 888 187 1066 316 1158 191 1300 45 M324 269 C582 481 711 60 888 191 1065 322 1156 188 1300 39 M324 267 C582 485 712 61 888 195 1063 329 1155 186 1300 34 M324 265 C581 490 714 62 888 199 1062 336 1153 184 1300 28" fill="none" stroke="url(#silk)" stroke-width="1.1" opacity="0.43"/>
+  <path d="M506 -37 C680 66 746 233 916 250 1086 267 1249 10 1320 -20 M506 -41 C681 60 743 234 915 251 1087 268 1247 20 1320 -10 M506 -44 C682 55 739 234 914 251 1088 268 1245 29 1320 1 M506 -48 C683 49 736 235 912 252 1088 269 1243 39 1320 11 M506 -52 C685 44 733 235 911 252 1089 269 1241 48 1320 22 M506 -55 C686 38 730 236 910 253 1090 270 1239 58 1320 32 M506 -59 C687 32 726 236 909 253 1091 270 1236 68 1320 43 M506 -63 C688 27 723 237 907 254 1092 271 1234 77 1320 53 M506 -66 C689 21 720 237 906 254 1092 271 1232 87 1320 64 M506 -70 C690 16 716 238 905 255 1093 272 1230 96 1320 74 M506 -73 C692 10 713 238 904 255 1094 272 1228 106 1320 85 M506 -77 C693 4 710 239 902 256 1095 273 1226 116 1320 95 M506 -81 C694 -1 706 239 901 256 1096 273 1224 125 1320 105 M506 -84 C695 -7 703 240 900 257 1096 274 1222 135 1320 116 M506 -88 C696 -12 700 240 899 257 1097 274 1220 144 1320 126 M506 -92 C697 -18 697 241 897 258 1098 275 1218 154 1320 137 M506 -95 C698 -24 693 241 896 258 1099 275 1215 164 1320 147 M506 -99 C700 -29 690 242 895 259 1100 276 1213 173 1320 158 M506 -103 C701 -35 687 242 894 259 1100 276 1211 183 1320 168 M506 -106 C702 -40 683 243 892 260 1101 277 1209 192 1320 179 M506 -110 C703 -46 680 243 891 260 1102 277 1207 202 1320 189" fill="none" stroke="url(#thread)" stroke-width="1.1" opacity="0.41"/>
+  <path d="M459 363 C703 289 797 -45 1053 60 1167 107 1254 288 1323 291 M459 367 C700 300 796 -42 1051 59 1166 104 1253 289 1323 295 M459 372 C697 310 795 -38 1048 57 1166 101 1253 290 1323 299 M459 376 C694 321 793 -35 1046 56 1165 98 1252 292 1323 303 M459 380 C691 332 792 -32 1044 55 1165 95 1251 293 1323 307 M459 384 C688 342 791 -29 1041 53 1164 92 1251 294 1323 311 M459 389 C684 353 790 -25 1039 52 1164 90 1250 295 1323 316 M459 393 C681 363 789 -22 1036 50 1163 87 1250 296 1323 320 M459 397 C678 374 788 -19 1034 49 1163 84 1249 297 1323 324 M459 401 C675 385 786 -16 1032 48 1162 81 1248 299 1323 328 M459 406 C672 395 785 -12 1029 46 1162 78 1248 300 1323 332 M459 410 C669 406 784 -9 1027 45 1161 75 1247 301 1323 336" fill="none" stroke="url(#silk)" stroke-width="1.1" opacity="0.32"/>
+  <g stroke="#faf9ef" fill="none" stroke-width="2">
+    <path d="M799 86L1026 53" opacity=".78"/>
+    <path d="M799 86L758 206" opacity=".78"/>
+    <path d="M1026 53L1152 147" opacity=".78"/>
+    <path d="M1026 53L930 156" opacity=".78"/>
+    <path d="M1026 53L995 251" opacity=".78"/>
+    <path d="M1152 147L995 251" stroke="#f9a692" stroke-width="3.5"/>
+    <path d="M758 206L930 156" opacity=".78"/>
+    <path d="M758 206L995 251" opacity=".78"/>
+    <path d="M930 156L995 251" opacity=".78"/>
+    <path d="M1042 43a20 20 0 1 1 4 23M741 204a20 20 0 1 0 9 19" opacity=".8"/>
+  </g>
+  <g transform="translate(799 86)"><circle r="20" stroke="#cde5c5" opacity=".46" fill="none"/><circle r="13" fill="#cde5c5" stroke="#0b2d39" stroke-width="3"/></g>
+  <g transform="translate(1026 53)"><circle r="28" stroke="#92e2df" opacity=".46" fill="none"/><circle r="21" fill="#92e2df" stroke="#0b2d39" stroke-width="3"/></g>
+  <g transform="translate(1152 147)"><circle r="24" stroke="#4fbcbd" opacity=".46" fill="none"/><circle r="17" fill="#4fbcbd" stroke="#0b2d39" stroke-width="3"/></g>
+  <g transform="translate(758 206)"><circle r="26" stroke="#ffda91" opacity=".46" fill="none"/><circle r="19" fill="#ffda91" stroke="#0b2d39" stroke-width="3"/></g>
+  <g transform="translate(930 156)"><circle r="21" stroke="#d6cdec" opacity=".46" fill="none"/><circle r="14" fill="#d6cdec" stroke="#0b2d39" stroke-width="3"/></g>
+  <g transform="translate(995 251)"><circle r="29" stroke="#e28d7d" opacity=".46" fill="none"/><circle r="22" fill="#e28d7d" stroke="#0b2d39" stroke-width="3"/></g>
+  <path d="M66 59h54" stroke="#f4cf85" stroke-width="3"/>
+  <text x="139" y="67" fill="#f4cf85" font-family="Arial, Helvetica, sans-serif" font-weight="bold" letter-spacing="5" font-size="23">ESWA 2026</text>
+  <text x="58" y="198" font-family="Georgia, 'Times New Roman', serif" font-size="150" letter-spacing="-7" fill="#faf9ef">GFork</text>
+  <text x="66" y="255" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="31" fill="#cbe3df">Expert Systems with Applications</text>
+</svg>
