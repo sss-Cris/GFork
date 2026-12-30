@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="316" viewBox="0 0 1080 316" role="img" aria-labelledby="title desc">
+  <title id="title">GFork for document classification</title>
+  <desc id="desc">In the example “The rover landed. It sent images.” the rover and it refer to the same object. GFork links phrase nodes, prunes weak edges with aPPR and combines BERT and graph features with a gradient gate to predict a topic.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".25">
+      <stop stop-color="#f0f5ff"/><stop offset="1" stop-color="#ebfaf6"/>
+    </linearGradient>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="#526b89"/>
+    </marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#132a48}
+      .index{font-size:14px;font-weight:bold;letter-spacing:2px;fill:#3760a6}
+      .heading{font-size:23px;font-weight:bold}
+      .body{font-size:21px}
+      .node{font-size:17px;font-weight:bold;text-anchor:middle}
+      .note{font-size:16px;fill:#415b75;text-anchor:middle}
+      .teal{fill:#006f66;font-weight:bold}
+      .line{stroke:#768eab;stroke-width:2.3;fill:none}
+      .arrow{stroke:#526b89;stroke-width:2;fill:none;marker-end:url(#tip)}
+      .blue{fill:#fff;stroke:#7e9ddd;stroke-width:1.6}
+      .green{fill:#d0f2e9;stroke:#139384;stroke-width:1.6}
+    </style>
+  </defs>
+  <rect width="1080" height="316" rx="22" fill="url(#bg)"/>
+  <path d="M330 32V284M704 32V284" stroke="#ccdae7"/>
+  <g transform="translate(32 0)">
+    <text class="index" y="39">01</text>
+    <text class="heading" y="69">Link phrases</text>
+    <rect width="264" height="127" y="101" rx="13" fill="white" stroke="#cbdaf0"/>
+    <rect x="21" y="121" width="107" height="32" rx="6" fill="#d0f2e9"/>
+    <rect x="21" y="173" width="32" height="32" rx="6" fill="#d0f2e9"/>
+    <path d="M21 137H17Q10 137 10 144V182Q10 189 17 189H21" stroke="#139384" fill="none" stroke-width="2"/>
+    <g class="body">
+      <text x="29" y="144" class="teal">The rover</text><text x="135" y="144">landed.</text>
+      <text x="29" y="196" class="teal">It</text><text x="61" y="196">sent images.</text>
+    </g>
+    <text class="note" x="132" y="277">Cross-sentence coreference</text>
+  </g>
+  <g transform="translate(362 0)">
+    <text class="index" y="39">02</text>
+    <text class="heading" y="69">Prune with aPPR</text>
+    <path class="line" d="M64 128 245 113M36 207 141 191 262 211M245 113 141 191"/>
+    <path d="M64 128 36 207" stroke="#139384" stroke-width="3.5"/>
+    <path d="M245 113 262 211" stroke="#99aabe" stroke-dasharray="5 5" stroke-width="2"/>
+    <path d="m247 156 13 13m0-13-13 13" stroke="#b85136" stroke-width="3" stroke-linecap="round"/>
+    <rect class="green" x="6" y="109" width="116" height="38" rx="19"/>
+    <rect class="blue" x="201" y="94" width="88" height="38" rx="19"/>
+    <rect class="green" x="12" y="188" width="48" height="38" rx="19"/>
+    <rect class="blue" x="106" y="172" width="70" height="38" rx="19"/>
+    <rect class="blue" x="216" y="192" width="92" height="38" rx="19"/>
+    <g class="node">
+      <text class="teal" x="64" y="134">The rover</text><text x="245" y="119">landed</text>
+      <text class="teal" x="36" y="213">It</text><text x="141" y="197">sent</text><text x="262" y="217">images</text>
+    </g>
+    <text class="note" x="155" y="277">Remove low-scoring edges</text>
+  </g>
+  <g transform="translate(736 0)">
+    <text class="index" y="39">03</text>
+    <text class="heading" y="69">Fuse and classify</text>
+    <rect class="blue" x="1" y="100" width="89" height="42" rx="9"/>
+    <rect class="blue" x="1" y="188" width="89" height="42" rx="9"/>
+    <path class="arrow" d="M46 142V185"/>
+    <path class="arrow" d="M90 121C120 121 120 140 132 149"/>
+    <path class="arrow" d="M90 209C120 209 120 190 132 181"/>
+    <circle cx="159" cy="165" r="30" fill="#234d92"/>
+    <path class="arrow" d="M189 165H218"/>
+    <rect class="green" x="221" y="144" width="90" height="42" rx="21"/>
+    <g class="node">
+      <text x="46" y="127">BERT</text><text x="46" y="215">GNN</text>
+      <text x="159" y="173" style="fill:white;font-size:24px">G²</text>
+      <text class="teal" x="266" y="171">Space</text>
+    </g>
+    <text class="note" x="156" y="277">Node-wise gradient gating</text>
+  </g>
+</svg>

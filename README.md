@@ -1,76 +1,125 @@
-# GFork: Gated Fusion Network on Multi-Granularity Heterogeneous Pruning Graphs
+<h1 align="center">GFork</h1>
 
-![Python](https://img.shields.io/badge/Python-3.10-blue)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.1-red)
-![License](https://img.shields.io/badge/License-MIT-green)
+<p align="center">
+  <strong>A gated fusion network on multi-granularity heterogeneous pruning graphs<br>for effective text classification</strong>
+</p>
 
-Official implementation of **GFork**: a text classification framework that constructs phrase-level semantic-complete graphs, adds cross-sentence coreference edges, prunes graphs via attribute-enhanced Personalized PageRank (aPPR), and fuses BERT & GNN features with a gradient gating mechanism (G²).
+<p align="center">
+  Zeli Wang &nbsp;·&nbsp; Yifan Guan &nbsp;·&nbsp; Longlong Lin &nbsp;·&nbsp; Guoyin Wang<br>
+  <a href="https://doi.org/10.1016/j.eswa.2026.131587"><strong>Expert Systems with Applications</strong></a> &nbsp;·&nbsp; Vol. 313 &nbsp;·&nbsp; 131587 &nbsp;·&nbsp; 2026
+</p>
 
----
+<p align="center">
+  <a href="https://www.sciencedirect.com/science/article/pii/S0957417426005002">Paper</a> &nbsp; / &nbsp;
+  <a href="#method">Method</a> &nbsp; / &nbsp;
+  <a href="#data">Data</a> &nbsp; / &nbsp;
+  <a href="#experiments">Experiments</a> &nbsp; / &nbsp;
+  <a href="#citation">BibTeX</a>
+</p>
 
-## Features
+![GFork links “The rover” to “It” across sentences, prunes a weak edge with aPPR, and combines BERT and GNN features to predict the topic “Space”.](docs/gfork.svg)
 
-* Phrase-level graphs & long-range dependencies
-* Multi-edge types: `co-occurrence`, `syntax`, `coreference`, `same-unit`, `self-loop`
-* Graph pruning via aPPR
-* G² fusion of BERT & GNN representations
-* Benchmark datasets: `20ng`, `R8`, `R52`, `Ohsumed`, `MR`
+**GFork** classifies documents by combining contextual phrase embeddings from BERT with information from related phrases in a graph. This is the official implementation of our ESWA paper.
 
----
+**Results.** In the [published study](https://doi.org/10.1016/j.eswa.2026.131587), GFork ranked first on **4 of 5 benchmarks** against 13 baselines. On **Ohsumed**, it improved accuracy by about **11 percentage points** over the runner-up.
 
-## Quick Start
+## Method
 
-### 1. Environment
+In the example above, *It* refers to *The rover*. Linking the two mentions lets the model connect the landing to the images sent later.
+
+| Stage | How it works | Source |
+| :--- | :--- | :--- |
+| **Graph construction** | Group words into phrases. Connect them through coreference, local context, syntactic dependencies, repeated words and self-loops. | [`build_graph.py`](build_graph.py) |
+| **Graph pruning** | Attribute-enhanced personalized PageRank (aPPR) scores edges using both node features and graph structure. The lowest-scoring edges are removed. | [`ppr.py`](ppr.py) |
+| **Gated fusion** | The gradient gate (G²) uses differences between neighboring nodes to decide how much each node should retain from BERT and how much it should take from the GNN. | [`models.py`](models.py) |
+
+## Data
+
+The repository includes **20 Newsgroups** (`20ng`) with **18,846 documents** across **20 classes** before filtering. The other benchmarks require separate data files. Use the case-sensitive identifiers `R8`, `R52`, `ohsumed` and `mr`.
+
+| File | Format |
+| :--- | :--- |
+| [`datasets/data/20ng.txt`](datasets/data/20ng.txt) | One tab-separated record per document. The third field is the class label. |
+| [`datasets/data/corpus/20ng.clean.txt`](datasets/data/corpus/20ng.clean.txt) | One cleaned document per line, in the same order as the metadata. |
+
+<details>
+<summary><strong>Check the bundled data with Python</strong></summary>
+
+Run this from the repository root. It uses only the Python standard library.
+
+```python
+from pathlib import Path
+
+root = Path("datasets/data")
+records = (root / "20ng.txt").read_text(encoding="utf-8").splitlines()
+texts = (root / "corpus/20ng.clean.txt").read_text(encoding="utf-8").splitlines()
+labels = {row.split("\t")[2] for row in records}
+assert len(records) == len(texts) == 18846
+assert len(labels) == 20
+print(f"{len(texts):,} documents, {len(labels)} classes")
+```
+
+</details>
+
+## Experiments
+
+> [!IMPORTANT]
+> A fresh clone needs external model files and adjustments to the environment and graph export before training. See the setup notes below.
+
+<details>
+<summary><strong>Environment and pretrained models</strong></summary>
+
+The [launcher](run_exp.sh) assumes a Linux shell and a Conda environment named `t2g_new`. Start with Python 3.10.
 
 ```bash
 conda create -n t2g_new python=3.10 -y
 conda activate t2g_new
-pip install -r requirements.txt
-python -m spacy download en_core_web_trf
+mkdir -p cache data checkpoints
 ```
 
-### 2. Dataset
+Reconcile [`requirements.txt`](requirements.txt) before installation. [AllenNLP 2.10.1](https://github.com/allenai/allennlp/blob/v2.10.1/requirements.txt) requires PyTorch below 1.13, spaCy below 3.4 and Transformers below 4.21. The file pins newer versions of all three. Training also imports `torch_scatter` and `tensorboard`.
 
-```text
-datasets/data/
-├── 20ng.txt
-└── corpus/20ng.clean.txt
-```
+| Resource | Where the code looks for it |
+| :--- | :--- |
+| Chunker | `trained_model/2stage_chunker/model.tar.gz` |
+| SpanBERT coreference model | Set `local_model_path` in [`get_coreference_clusters`](build_graph.py) to the local `coref-spanbert-large-2021.03.10.tar.gz` archive. A failed load silently skips these links. |
+| BERT | Training loads the model and tokenizer from `trained_model/bert-base-uncased/`. Preprocessing also loads the tokenizer by name (`bert-base-uncased`). |
+| spaCy | After installing a compatible spaCy version, run `python -m spacy download en_core_web_trf`. |
 
-### 3. Run Experiment
+</details>
+
+<details>
+<summary><strong>Graph export and evaluation notes</strong></summary>
+
+- [`build_graph.py`](build_graph.py) computes the pruned adjacency with `att_walk_multigraph(G)` but discards its return value. To use pruning during training, carry the returned weights into the graphs consumed by [`utils.py`](utils.py).
+- The graph builder defines `save_data` but never calls it. After applying the pruned weights, export the graphs, features and labels with `save_data(dataset, method_prefix, all_graphs, all_features, all_labels)` after `build_graph(...)` returns. For the example below, training expects three files under `data/` with prefix `ind.20ng.Chunk.` and suffixes `all_graphs`, `all_features` and `all_labels`.
+- [`train.py`](train.py) prints per-fold results before the final summary. In that summary, replace `np.mean(all_acc.cpu().numpy())` with `np.mean(all_acc)` because `all_acc` is a Python list.
+
+</details>
+
+### Run on 20 Newsgroups
+
+After setup, run the launcher from the repository root with the dataset, GPU index and graph method.
 
 ```bash
-./run_exp.sh 20ng 0 Chunk
+bash run_exp.sh 20ng 0 Chunk
 ```
 
-* `Chunk` / `original`: graph construction method
-* `0`: GPU index
+Use `Chunk` for phrase nodes or `original` for word nodes. The script builds the graphs first, then starts training in the background. Check `result_build_graph/20ng_Chunk.log` and `result_train/20ng/20ng_Chunk.log` for progress.
 
----
+**Evaluation.** [`train.py`](train.py) uses stratified 10-fold cross-validation with seed `123`. It holds out 10% of each training fold for validation and reports test accuracy at the epoch with the highest validation accuracy. Dataset-specific settings in [`config.py`](config.py) override several command-line values, including learning rate, dropout and hidden dimension.
 
-## Core Modules
+## Citation
 
-* `build_graph.py`: phrase-level graph construction
-* `ppr.py`: attribute-enhanced PPR pruning
-* `train.py`: BERTGNNWithG2, 10-fold CV, metrics: Accuracy & Macro-F1
-
-**Parameters**:
-
-* Training: `--learning_rate`, `--dropout`, `--hidden_dim`, `--steps`, `--g2_p`
-* Graph: `--edges`, `--window-size`, `--method`, `--weighted`
-
----
-
-## Dependencies
-
-```text
-torch>=2.1.0
-transformers>=4.30.0
-spacy>=3.7.0
-networkx>=3.0
-scikit-learn>=1.3.0
-tqdm
-scipy
+```bibtex
+@article{wang2026gfork,
+  title   = {{GFork}: A gated fusion network on multi-granularity heterogeneous
+             pruning graphs for effective text classification},
+  author  = {Wang, Zeli and Guan, Yifan and Lin, Longlong and Wang, Guoyin},
+  journal = {Expert Systems with Applications},
+  volume  = {313},
+  pages   = {131587},
+  year    = {2026},
+  doi     = {10.1016/j.eswa.2026.131587}
+}
 ```
-
----
