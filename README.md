@@ -17,21 +17,26 @@
   <a href="#citation">BibTeX</a>
 </p>
 
-![GFork links “The rover” to “It” across sentences, prunes a weak edge with aPPR, and combines BERT and GNN features to predict the topic “Space”.](docs/gfork.svg)
+<p align="center">
+  <a href="docs/gfork-framework.jpg">
+    <img src="docs/gfork-framework.jpg" width="100%" alt="GFork architecture. Panel (a) shows the classification pipeline. Panels (b)–(d) show graph construction, aPPR pruning and gradient-gated fusion.">
+  </a>
+  <br>
+  <em>Figure 1 from <a href="https://doi.org/10.1016/j.eswa.2026.131587">Wang et al. (2026)</a>. The GFork framework.</em>
+  &nbsp;·&nbsp; <a href="https://ars.els-cdn.com/content/image/1-s2.0-S0957417426005002-gr1_lrg.jpg">Full resolution</a>
+</p>
 
-**GFork** classifies documents by combining contextual phrase embeddings from BERT with information from related phrases in a graph. This is the official implementation of our ESWA paper.
+**GFork** classifies documents by combining BERT embeddings with information from a graph of phrases. This is the official implementation of our ESWA paper.
 
 **Results.** In the [published study](https://doi.org/10.1016/j.eswa.2026.131587), GFork ranked first on **4 of 5 benchmarks** against 13 baselines. On **Ohsumed**, it improved accuracy by about **11 percentage points** over the runner-up.
 
 ## Method
 
-In the example above, *It* refers to *The rover*. Linking the two mentions lets the model connect the landing to the images sent later.
-
-| Stage | How it works | Source |
+| Figure 1 | How it works | Source |
 | :--- | :--- | :--- |
-| **Graph construction** | Group words into phrases. Connect them through coreference, local context, syntactic dependencies, repeated words and self-loops. | [`build_graph.py`](build_graph.py) |
-| **Graph pruning** | Attribute-enhanced personalized PageRank (aPPR) scores edges using both node features and graph structure. The lowest-scoring edges are removed. | [`ppr.py`](ppr.py) |
-| **Gated fusion** | The gradient gate (G²) uses differences between neighboring nodes to decide how much each node should retain from BERT and how much it should take from the GNN. | [`models.py`](models.py) |
+| **(b) Graph construction** | Each node represents a phrase. Five edge types capture cross-sentence coreference, word co-occurrence, syntactic dependencies, repeated words and self-loops. | [`build_graph.py`](build_graph.py) |
+| **(c) Graph pruning** | Attribute-enhanced personalized PageRank (aPPR) scores edges using both node features and graph structure. The lowest-scoring edges are removed. | [`ppr.py`](ppr.py) |
+| **(d) Gated fusion** | The gradient gate (G²) uses differences between neighboring nodes to decide how much each node should retain from BERT and how much it should take from the GNN. | [`models.py`](models.py) |
 
 ## Data
 
