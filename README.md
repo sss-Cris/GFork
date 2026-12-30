@@ -46,13 +46,13 @@ datasets/data/20ng.txt               # tab-separated metadata, label in column 3
 datasets/data/corpus/20ng.clean.txt  # one cleaned document per line
 ```
 
-Read the [setup notes](docs/setup.md) before running the example. The pretrained models are not bundled with the code, and the pinned dependencies conflict with AllenNLP. The current graph builder computes the pruned adjacency but does not apply it or save the graphs for training. The notes describe where to make these changes.
+Follow the [setup guide](docs/setup.md) to prepare the models and configure graph export. Then run the 20 Newsgroups experiment from the repository root.
 
 ```bash
 bash run_exp.sh 20ng 0 Chunk
 ```
 
-This runs [`run_exp.sh`](run_exp.sh) on GPU 0 with phrase nodes. To compare against word nodes, replace `Chunk` with `original`. Check [`config.py`](config.py) when changing hyperparameters. Dataset settings override several command-line options, including learning rate, dropout and hidden dimension.
+The [script](run_exp.sh) uses GPU 0 and builds a graph of phrases (`Chunk`) for each document. For a word-level comparison, replace `Chunk` with `original`. Set the learning rate, dropout and hidden dimension for each dataset in [`config.py`](config.py).
 
 [`train.py`](train.py) uses stratified 10-fold cross-validation with seed `123`. It reserves 10% of the training portion of each fold for validation and reports test accuracy at the epoch with the highest validation accuracy. For the example above, the fold scores appear in `result_train/20ng/20ng_Chunk.log`.
 
